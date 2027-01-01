@@ -40,12 +40,11 @@ section{min-height:100svh;padding:max(20px,env(safe-area-inset-top)) max(18px,en
 .pal{position:absolute;left:0;top:0;width:118px;height:118px;margin:-59px 0 0 -59px;border:0;padding:0;background:none;will-change:transform}
 .pal svg{width:100%;height:100%;overflow:visible;display:block;filter:drop-shadow(0 7px 6px rgba(150,40,75,.2));transition:transform .2s}
 .pal .bob{display:block;animation:bob 2.2s ease-in-out infinite}#pal .bob{animation-delay:-.9s}@keyframes bob{50%{transform:translateY(-7px) rotate(2deg)}}
-.pal.can{z-index:3}#stage:has(.bubble) .pal.can::after{opacity:0}.pal.can::after{content:"Tap me!";position:absolute;left:50%;top:-37px;margin-left:-43px;width:86px;padding:5px 0;border-radius:99px;background:var(--cherry);color:#fff;font:800 .95rem/1.2 var(--body);animation:nudge .8s ease-in-out infinite alternate}@keyframes nudge{to{transform:translateY(7px)}}
+.pal.can{z-index:3}.pal.can::after{content:"Tap me!";position:absolute;left:50%;top:-37px;margin-left:-43px;width:86px;padding:5px 0;border-radius:99px;background:var(--cherry);color:#fff;font:800 .95rem/1.2 var(--body);animation:nudge .8s ease-in-out infinite alternate}@keyframes nudge{to{transform:translateY(7px)}}
 .pal.can::before{content:"";position:absolute;inset:-9px;border:3px dashed var(--cherry);border-radius:50%;animation:spin 9s linear infinite;opacity:.65}@keyframes spin{to{transform:rotate(1turn)}}
 .pal.boing svg{animation:boing .5s}@keyframes boing{30%{transform:scale(1.25,.8)}60%{transform:scale(.88,1.18)}}
 .pal b{position:absolute;left:50%;top:100%;transform:translateX(-50%);background:#fff;border-radius:99px;padding:2px 13px;font-weight:800;font-size:.95rem}
 .topbow,.happy{display:none}.glad .happy{display:block}.crowned .topbow{display:block;animation:land .6s both cubic-bezier(.3,1.6,.5,1)}@keyframes land{from{opacity:0;transform:translateY(-60px)}}.glad .open-eyes{display:none}
-.bubble{position:absolute;z-index:4;background:#fff;border-radius:18px;padding:9px 15px;font:400 1.2rem/1.1 var(--hand);transform:translate(-50%,-100%);white-space:nowrap;box-shadow:0 5px 14px rgba(150,40,75,.18);animation:pop .3s}
 .fly{position:absolute;left:0;top:0;width:34px;height:32px;margin:-16px;pointer-events:none;z-index:2}
 .paper{--s:13px;background:var(--paper);padding:34px clamp(26px,6vw,46px) 34px;display:grid;gap:13px;justify-items:center;text-align:center;align-content:center;
 -webkit-mask:radial-gradient(circle var(--s),#000 97%,transparent) 0 0/calc(var(--s)*2) calc(var(--s)*2) round,linear-gradient(#000 0 0) center/calc(100% - var(--s)*2) calc(100% - var(--s)*2) no-repeat;
@@ -95,7 +94,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
   <span id="noteStatus" role="status"></span><button class="link" id="change" type="button">Change my answer</button></div></div></section>
 <p id="practice" hidden>Practice run. Nothing is saved.</p>
 <canvas id="confetti" aria-hidden="true"></canvas>
-<script type="application/json" id="data">{"slug":"uzzy","name":"Uzzy","role":"bridesmaid","notes":[{"title":"Uzzy, you've been an amazing friend to me","text":"Thank you for always being there for me. I don't take it for granted.","next":"Aww, Joan","says":"Aww"}],"ask":{"title":"Will you be my bridesmaid?","text":"I want you right there with me on my big day.","yes":"Yes, obviously","no":"I can't, Joan"},"yes":{"title":"That's my bridesmaid.","text":"I can't wait to have you by my side."},"no":{"title":"Okay. I hear you.","text":"I love you all the same, and I still want you there. Call me."}}</script>
+<script type="application/json" id="data">{"slug":"uzzy","name":"Uzzy","role":"bridesmaid","notes":[{"title":"Uzzy, you've been an amazing friend to me","text":"Thank you for always being there for me. I don't take it for granted.","next":"I have a question"}],"ask":{"title":"Will you be my bridesmaid?","text":"I want you right there with me on my big day.","yes":"Yes, obviously","no":"I can't, Joan"},"yes":{"title":"That's my bridesmaid.","text":"I can't wait to have you by my side."},"no":{"title":"Okay. I hear you.","text":"I love you all the same, and I still want you there. Call me."}}</script>
 <script>
 const $=id=>document.getElementById(id),S=JSON.parse($("data").textContent),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const buzz=x=>{try{navigator.vibrate?.(x)}catch{}},wait=(f,ms)=>setTimeout(f,calm?Math.min(ms,50):ms);
@@ -112,13 +111,12 @@ function loop(){if($("story").hidden){looping=false;return}const W=stage.clientW
   const ax=joan.x*W,ay=joan.y*H,bx=pal.x*W,by=pal.y*H,sag=Math.max(14,H*.42-Math.hypot(bx-ax,by-ay)*.3),d=`M${ax} ${ay}Q${(ax+bx)/2} ${(ay+by)/2+sag} ${bx} ${by}`;$("r1").setAttribute("d",d);$("r2").setAttribute("d",d);
   requestAnimationFrame(loop)}
 const boing=p=>{p.el.classList.remove("boing");void p.el.offsetWidth;p.el.classList.add("boing")};
-function bubble(p,text){stage.querySelector(".bubble")?.remove();const b=document.createElement("span"),W=stage.clientWidth;b.className="bubble";b.textContent=text;stage.append(b);const half=b.offsetWidth/2;b.style.left=Math.max(half,Math.min(W-half,p.tx*W))+"px";b.style.top=Math.max(40,p.ty*stage.clientHeight-66)+"px";setTimeout(()=>b.remove(),1300)}
 function heartTo(from,to){const W=stage.clientWidth,H=stage.clientHeight,s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 120 115");s.setAttribute("class","fly");s.innerHTML='<use href="#heart" fill="#f0476e"/>';stage.append(s);
   const a=[from.x*W,from.y*H],b=[to.x*W,to.y*H],m=[(a[0]+b[0])/2,Math.min(a[1],b[1])-H*(.12+Math.random()*.2)],f=(q,z)=>({transform:`translate(${q[0]}px,${q[1]}px) scale(${z})`});
   const an=s.animate([f(a,.4),f(m,1.5),f(b,.8)],{duration:calm?1:650,easing:"ease-in-out"});an.onfinish=()=>{s.remove();boing(to)}}
 const glad=on=>[joan,pal].forEach(p=>p.el.classList.toggle("glad",on));
 /* one tap says one more thing and brings the friend closer */
-function next(){if(busy||at<0||at>=S.notes.length)return;busy=true;buzz(12);heartTo(joan,pal);glad(true);bubble(pal,S.notes[at].says);wait(()=>{busy=false;go(at+1)},1000)}
+function next(){if(busy||at<0||at>=S.notes.length)return;busy=true;buzz(12);heartTo(joan,pal);glad(true);wait(()=>{busy=false;go(at+1)},1000)}
 for(const p of[joan,pal])p.el.onclick=()=>{if(at<S.notes.length)next();else{boing(p);heartTo(p,p===joan?pal:joan)}};
 
 function el(t,c,x,f){const e=document.createElement(t);if(c)e.className=c;e.textContent=x;if(f){e.type="button";e.onclick=f}return e}

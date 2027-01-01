@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Something for Uzi</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="Uzi, this one's for you 🎀"><meta property="og:description" content="From Joan. Untie the bow.">
+<title>Something for Uzzy</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Uzzy, this one's for you 🎀"><meta property="og:description" content="From Joan. Untie the bow.">
 <meta property="og:image" content="https://joanasako.github.io/for-you/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎀</text></svg>">
@@ -78,14 +78,14 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 <g id="squint" fill="none" stroke="#4c1526" stroke-width="4" stroke-linecap="round"><path d="M35 47q7-9 14 0M71 47q7-9 14 0"/></g>
 </defs></svg>
 
-<section id="cover" class="idle"><h1>Uzi, this one's for you</h1>
+<section id="cover" class="idle"><h1>Uzzy, this one's for you</h1>
   <button id="envelope" type="button" aria-label="Untie the bow and open the envelope"><span class="back"></span><span class="peek"></span><span class="front"></span><span class="flap"></span>
   <svg class="bow" viewBox="0 0 300 200" aria-hidden="true"><g class="tails"><use href="#tails"/></g><g class="loops"><use href="#loops"/></g><g class="knot"><use href="#knot"/></g></svg></button>
   <p class="hint">Tap the bow to untie it</p></section>
 
 <section id="story" hidden><div id="stage"><svg id="ribbon" aria-hidden="true"><path id="r1" fill="none" stroke="#9d0f35" stroke-width="11" stroke-linecap="round"/><path id="r2" fill="none" stroke="#e8345d" stroke-width="7" stroke-linecap="round"/></svg>
     <button class="pal" id="joan" type="button" tabindex="-1" aria-hidden="true"><span class="bob"><svg viewBox="0 0 120 120"><use href="#heart" fill="url(#gj)"/><path d="M22 24q8-8 18-6" stroke="#ffc0cf" stroke-width="6" stroke-linecap="round" fill="none"/><use href="#cheeks"/><g class="open-eyes"><use href="#wide"/></g><g class="happy"><use href="#squint"/></g><use href="#smile"/></svg></span><b>Joan</b></button>
-    <button class="pal" id="pal" type="button" tabindex="-1" aria-hidden="true"><span class="bob"><svg viewBox="0 0 120 120"><use href="#heart" fill="url(#gy)"/><path d="M22 24q8-8 18-6" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><use href="#cheeks"/><g class="open-eyes"><use href="#wide"/></g><g class="happy"><use href="#squint"/></g><use href="#smile"/><g class="topbow"><g transform="translate(18 -24) scale(.28)"><use href="#tails"/><use href="#loops"/><use href="#knot"/></g></g></svg></span><b>Uzi</b></button></div>
+    <button class="pal" id="pal" type="button" tabindex="-1" aria-hidden="true"><span class="bob"><svg viewBox="0 0 120 120"><use href="#heart" fill="url(#gy)"/><path d="M22 24q8-8 18-6" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><use href="#cheeks"/><g class="open-eyes"><use href="#wide"/></g><g class="happy"><use href="#squint"/></g><use href="#smile"/><g class="topbow"><g transform="translate(18 -24) scale(.28)"><use href="#tails"/><use href="#loops"/><use href="#knot"/></g></g></svg></span><b>Uzzy</b></button></div>
   <div class="wrap"><div class="paper" id="words"></div></div></section>
 
 <section id="done" hidden><div class="wrap"><div class="paper">
@@ -95,7 +95,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
   <span id="noteStatus" role="status"></span><button class="link" id="change" type="button">Change my answer</button></div></div></section>
 <p id="practice" hidden>Practice run. Nothing is saved.</p>
 <canvas id="confetti" aria-hidden="true"></canvas>
-<script type="application/json" id="data">{"slug":"uzi","name":"Uzi","role":"bridesmaid","notes":[{"title":"Uzi, you've been an amazing friend to me","text":"Thank you for always being there for me. I don't take it for granted.","next":"Aww, Joan","says":"Aww"}],"ask":{"title":"Will you be my bridesmaid?","text":"I want you right there with me on my big day.","yes":"Yes, obviously","no":"I can't, Joan"},"yes":{"title":"That's my bridesmaid.","text":"I can't wait to have you by my side."},"no":{"title":"Okay. I hear you.","text":"I love you all the same, and I still want you there. Call me."}}</script>
+<script type="application/json" id="data">{"slug":"uzzy","name":"Uzzy","role":"bridesmaid","notes":[{"title":"Uzzy, you've been an amazing friend to me","text":"Thank you for always being there for me. I don't take it for granted.","next":"Aww, Joan","says":"Aww"}],"ask":{"title":"Will you be my bridesmaid?","text":"I want you right there with me on my big day.","yes":"Yes, obviously","no":"I can't, Joan"},"yes":{"title":"That's my bridesmaid.","text":"I can't wait to have you by my side."},"no":{"title":"Okay. I hear you.","text":"I love you all the same, and I still want you there. Call me."}}</script>
 <script>
 const $=id=>document.getElementById(id),S=JSON.parse($("data").textContent),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const buzz=x=>{try{navigator.vibrate?.(x)}catch{}},wait=(f,ms)=>setTimeout(f,calm?Math.min(ms,50):ms);

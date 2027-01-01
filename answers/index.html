@@ -12,7 +12,7 @@ button{font:600 1rem "Nunito",system-ui;border:0;border-radius:14px;padding:13px
 #made{margin-top:10px;overflow-wrap:anywhere;user-select:all}ul{border:2px solid var(--line);list-style:none;padding:0;background:#fff;border-radius:20px}
 li{padding:16px 20px;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center}li+li{border-top:1px solid var(--line)}
 .n{font-weight:600;overflow-wrap:anywhere}.a{font-weight:600;padding:3px 14px;border-radius:99px;background:#ececec}.a.yes{background:var(--cherry);color:#fff}
-.t,.w{grid-column:1/-1;overflow-wrap:anywhere;white-space:pre-wrap}.c{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.l{overflow-wrap:anywhere;user-select:all;font-size:.92rem;min-width:0}.w{font-size:.88rem}
+.t,.w{grid-column:1/-1;overflow-wrap:anywhere;white-space:pre-wrap}.c{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.l{overflow-wrap:anywhere;user-select:all;font-size:.92rem;min-width:0}.w{font-size:.88rem}.c a{color:var(--cherry);font-weight:800}
 body{background:linear-gradient(90deg,rgba(255,150,180,.1) 50%,transparent 50%) 0 0/56px 56px,linear-gradient(rgba(255,150,180,.1) 50%,transparent 50%) 0 0/56px 56px,#fff}
 li>button,.c button{font:400 1.1rem "Cherry Bomb One",system-ui;border-radius:16px;box-shadow:0 4px 0 #8d0d2f}.n{font-size:1.15rem}.t{font:400 1.25rem/1.4 "Mansalva",cursive}</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="satin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0476e"/><stop offset=".5" stop-color="#cf1743"/><stop offset="1" stop-color="#9d0f35"/></linearGradient>
 <linearGradient id="gj" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4567b"/><stop offset="1" stop-color="#cf1743"/></linearGradient><linearGradient id="gy" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffdbe5"/><stop offset="1" stop-color="#ff9fba"/></linearGradient>
@@ -28,7 +28,7 @@ li>button,.c button{font:400 1.1rem "Cherry Bomb One",system-ui;border-radius:16
 <header><svg class="duo" viewBox="0 0 250 125" aria-hidden="true"><g transform="translate(14 6) rotate(-7 60 60)"><use href="#heart" fill="url(#gj)"/><use href="#cheeks"/><use href="#squint"/><use href="#smile"/></g><g transform="translate(116 6) rotate(7 60 60)"><use href="#heart" fill="url(#gy)"/><use href="#cheeks"/><use href="#squint"/><use href="#smile"/></g><g transform="translate(83 62) scale(.28)"><use href="#tails"/><use href="#loops"/><use href="#knot"/></g></svg><h1 id="total">Bridesmaid answers</h1><p id="status" role="status">Loading…</p></header>
 <section id="listing" hidden><h2>Your people</h2><ul id="list"></ul></section>
 </main><script>
-const FRIENDS=[{"slug":"joy","name":"Joy","role":"chief bridesmaid"}];
+const FRIENDS=[{"slug":"joy","name":"Joy","role":"chief bridesmaid"},{"slug":"uzi","name":"Uzi","role":"bridesmaid"},{"slug":"diwura","name":"Diwura","role":"bridesmaid"},{"slug":"lade","name":"Lade","role":"bridesmaid"},{"slug":"tosin","name":"Tosin","role":"bridesmaid"},{"slug":"omoyemi","name":"Omoyemi","role":"bridesmaid"},{"slug":"ifeoluwa","name":"Ifeoluwa","role":"bridesmaid"}];
 const $=id=>document.getElementById(id),key=location.hash.slice(1);
 const el=(c,t)=>{const e=document.createElement("span");e.className=c;e.textContent=t;return e};
 async function load(){
@@ -41,7 +41,7 @@ async function load(){
     $("list").replaceChildren(...friends.map(f=>{const li=document.createElement("li"),link=new URL("../"+f.slug+"/",location.href.split("#")[0]).href;
       li.append(el("n",`${f.name}, ${f.role}`),el("a "+(f.answer||""),{yes:"Yes",no:"No"}[f.answer]||"Waiting"));if(f.note)li.append(el("t",f.note));
       if(f.at)li.append(el("w",new Date(f.at).toLocaleString([],{dateStyle:"medium",timeStyle:"short"})));
-      const row=el("c",""),b=document.createElement("button");b.textContent="Copy link";b.onclick=async()=>{try{await navigator.clipboard.writeText(link);b.textContent="Copied"}catch{b.textContent="Copy it from here"}};row.append(b,el("l",link));li.append(row);return li}));
+      const row=el("c",""),b=document.createElement("button");b.textContent="Copy link";b.onclick=async()=>{try{await navigator.clipboard.writeText(link);b.textContent="Copied"}catch{b.textContent="Copy it from here"}};const a=document.createElement("a");a.href=link+"#practice";a.target="_blank";a.rel="noopener";a.textContent="Try it without saving";row.append(b,a,el("l",link));li.append(row);return li}));
   }catch{$("status").textContent="Couldn't load the answers. Trying again in a moment."}
 }
 load();setInterval(load,15000);
